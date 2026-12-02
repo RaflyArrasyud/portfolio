@@ -264,8 +264,8 @@ export const UI_COPY = {
   },
   footer: {
     rights: {
-      id: "Dibangun dengan Next.js & Tailwind CSS.",
-      en: "Built with Next.js & Tailwind CSS.",
+      id: "Hak cipta dilindungi.",
+      en: "All rights reserved.",
     },
     backToTop: { id: "Ke Atas", en: "Back to Top" },
   },
