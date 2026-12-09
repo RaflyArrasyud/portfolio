@@ -503,6 +503,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     accent: "#06B6D4",
     mockupType: "portfolio",
+    repoUrl: "https://github.com/RaflyArrasyud/portfolio",
     problem: {
       id: "Membutuhkan platform personal yang mampu menampilkan keahlian lintas bidang (Web Dev, Database, Data Analyst, Administrasi) secara ringkas dan modern.",
       en: "Needed a unified personal showcase highlighting cross-disciplinary skills across Web Dev, Databases, Data Analytics, and Administration.",
