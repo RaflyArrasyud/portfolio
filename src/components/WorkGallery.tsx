@@ -11,7 +11,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { Lang, PROJECTS, ProjectItem, UI_COPY } from "@/data/portfolio";
+import { Lang, PROFILE, PROJECTS, ProjectItem, UI_COPY } from "@/data/portfolio";
 import ProjectMockup from "./ProjectMockup";
 
 interface WorkGalleryProps {
@@ -446,20 +446,45 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                 </ul>
               </div>
 
-              {/* Tech Stack */}
+              {/* Tech Stack & Action Links */}
               <div className="mt-5 border-t border-black/10 pt-4 dark:border-white/10">
                 <p className="text-[10px] font-bold tracking-[0.18em] text-neutral-500 uppercase dark:text-neutral-400">
                   {UI_COPY.work.modal.techStack[lang]}
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {selectedProject.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-300"
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                      >
+                        {UI_COPY.work.modal.demo[lang]}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    <a
+                      href={selectedProject.repoUrl ?? PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#090A0F]"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      {UI_COPY.work.modal.github[lang]}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
