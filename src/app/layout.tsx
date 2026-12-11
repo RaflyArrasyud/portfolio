@@ -15,14 +15,19 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-raflyarrasyud.vercel.app"
+  ),
   title: "Rafly Arrasyid — Web Developer, Database & Data Analyst",
   description:
-    "Personal portfolio of Rafly Arrasyid — Information Systems student at Universitas Gunadarma specializing in Web Development, Database Management (MySQL & Oracle SQL), Data Analysis, and Structured Administration.",
+    "Personal portfolio of Rafly Arrasyid — Information Systems student at Universitas Gunadarma building full-stack Laravel/React/Next.js web apps, MySQL & Oracle SQL databases, and statistical data analysis.",
   keywords: [
     "Rafly Arrasyid",
     "Web Developer",
     "Data Analyst",
     "Database",
+    "Laravel",
+    "Next.js",
     "MySQL",
     "Oracle SQL",
     "PHP",
@@ -30,6 +35,21 @@ export const metadata: Metadata = {
     "Universitas Gunadarma",
     "Portfolio",
   ],
+  openGraph: {
+    title: "Rafly Arrasyid — Web Developer, Database & Data Analyst",
+    description:
+      "Full-stack Web Developer (Laravel, React, Next.js), Database Specialist (MySQL, Oracle SQL), Data Analyst & BNSP-Certified Office Administration.",
+    type: "website",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
+    siteName: "Rafly Arrasyid Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rafly Arrasyid — Web Developer, Database & Data Analyst",
+    description:
+      "Interactive bilingual portfolio featuring 3D Lanyard ID Card, full-stack Laravel & React projects, and statistical data analysis.",
+  },
 };
 
 export default function RootLayout({

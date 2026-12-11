@@ -4,13 +4,209 @@ import { ProjectItem } from "@/data/portfolio";
 
 interface ProjectMockupProps {
   type: ProjectItem["mockupType"];
+  imageUrl?: string;
 }
 
-export default function ProjectMockup({ type }: ProjectMockupProps) {
+export default function ProjectMockup({ type, imageUrl }: ProjectMockupProps) {
+  // Real screenshot preview (e.g. MPL S17 Excel Spearman Correlation chart)
+  if (imageUrl) {
+    return (
+      <div className="flex h-full w-full flex-col bg-[#0F172A] select-none">
+        <div className="flex items-center justify-between border-b border-white/10 bg-[#111827] px-3 py-1.5 text-white">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-rose-400" />
+            <span className="h-2 w-2 rounded-full bg-amber-400" />
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="ml-1.5 font-mono text-[9px] font-semibold text-slate-300">
+              MPL_S17_Spearman_Analysis.xlsx
+            </span>
+          </div>
+          <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-[8px] font-bold text-violet-300">
+            ρ = 0.16
+          </span>
+        </div>
+        <div className="relative flex-1 overflow-hidden bg-white p-1.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageUrl}
+            alt="Project preview"
+            draggable={false}
+            className="h-full w-full object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "anyrun") {
+    return (
+      <div className="flex h-full w-full flex-col bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#111827] p-4 text-left text-white select-none">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="rounded-md bg-blue-500 px-1.5 py-0.5 text-[9px] font-black tracking-wider text-white">
+              ANYRUN.id
+            </span>
+            <span className="text-[9px] text-slate-400">
+              Laravel 12 · Inertia React
+            </span>
+          </div>
+          <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[8px] font-bold text-emerald-300">
+            MySQL · TS
+          </span>
+        </div>
+
+        {/* Hero Banner */}
+        <div className="mt-3 rounded-xl border border-blue-500/25 bg-gradient-to-r from-blue-600/25 to-cyan-500/15 p-3">
+          <p className="text-[8px] font-bold tracking-[0.2em] text-cyan-300">
+            EVENT ECOSYSTEM PLATFORM
+          </p>
+          <p className="mt-1 font-display text-sm font-bold text-white">
+            Discover, Promote &amp; Manage Events
+          </p>
+          <p className="mt-0.5 text-[9px] text-slate-300">
+            Multi-role portal · Event directory · Organizer promotions
+          </p>
+        </div>
+
+        {/* Mini Event Cards */}
+        <div className="mt-3 grid flex-1 grid-cols-3 gap-2">
+          {[
+            { name: "Jakarta 10K", tag: "RUNNING", color: "text-cyan-300" },
+            { name: "Tech Summit", tag: "CONFERENCE", color: "text-blue-300" },
+            { name: "Fun Run UG", tag: "COMMUNITY", color: "text-emerald-300" },
+          ].map((ev) => (
+            <div
+              key={ev.name}
+              className="flex flex-col justify-between rounded-lg border border-white/10 bg-white/[0.04] p-2"
+            >
+              <span className={`text-[7.5px] font-bold ${ev.color}`}>{ev.tag}</span>
+              <div>
+                <p className="truncate text-[9.5px] font-bold text-white">
+                  {ev.name}
+                </p>
+                <p className="text-[8px] text-slate-400">Open Reg</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "eventku") {
+    return (
+      <div className="flex h-full w-full flex-col bg-[#0C1418] p-4 text-left text-white select-none">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            <span className="text-[10px] font-bold tracking-wide text-emerald-300">
+              EventKu · Laravel 10
+            </span>
+          </div>
+          <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-[8px] font-bold text-emerald-300">
+            MIDTRANS QRIS
+          </span>
+        </div>
+
+        {/* 2-Column Ticket + Check-In Preview */}
+        <div className="mt-3 grid flex-1 grid-cols-5 gap-2.5">
+          <div className="col-span-3 flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+            <div>
+              <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-[7.5px] font-bold text-blue-300">
+                E-TICKET &amp; CERT A4
+              </span>
+              <p className="mt-1.5 text-[11px] font-bold text-white">
+                Workshop Sistem Informasi
+              </p>
+              <p className="mt-0.5 text-[8.5px] text-slate-400">
+                Roles: Peserta · Organizer · Admin
+              </p>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-1.5 text-[8px]">
+              <div className="rounded bg-black/35 p-1.5">
+                <p className="text-slate-400">PAYMENT</p>
+                <p className="font-bold text-emerald-400">QRIS PAID</p>
+              </div>
+              <div className="rounded bg-black/35 p-1.5">
+                <p className="text-slate-400">CHECK-IN</p>
+                <p className="font-bold text-cyan-300">1x QR SCAN</p>
+              </div>
+            </div>
+          </div>
+
+          {/* QR Code Visual */}
+          <div className="col-span-2 flex flex-col items-center justify-center rounded-xl border border-emerald-500/25 bg-white p-2 text-[#111318]">
+            <div className="grid grid-cols-5 gap-0.5 p-1">
+              {[1,1,1,0,1, 1,0,1,1,0, 1,1,0,1,1, 0,1,1,0,1, 1,0,1,1,1].map((cell, i) => (
+                <span
+                  key={i}
+                  className={`h-2.5 w-2.5 rounded-[1px] ${cell ? "bg-[#111318]" : "bg-transparent"}`}
+                />
+              ))}
+            </div>
+            <p className="mt-1 font-mono text-[7.5px] font-bold text-neutral-700">
+              VERIFY QR
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-2.5 flex items-center justify-between text-[8.5px] text-slate-400">
+          <span>SQLite · Alpine.js · Blade</span>
+          <span className="text-emerald-300">A4 Certificate Verifier ✓</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "tokokue") {
+    return (
+      <div className="flex h-full w-full flex-col bg-[#1A130D] p-4 text-left text-white select-none">
+        <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+          <span className="text-[10px] font-bold tracking-wide text-amber-300">
+            Toko Kue Ibu Shinta
+          </span>
+          <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[8px] font-bold text-amber-300">
+            LIVE SOCKET.IO
+          </span>
+        </div>
+
+        <div className="mt-3 grid flex-1 grid-cols-2 gap-2.5">
+          {[
+            { name: "Nastar Premium", price: "Rp 85K", status: "Ready Stock" },
+            { name: "Kastengel Keju", price: "Rp 90K", status: "Best Seller" },
+            { name: "Bolu Gulung", price: "Rp 65K", status: "Fresh Daily" },
+            { name: "Lapis Legit", price: "Rp 145K", status: "Pre-Order" },
+          ].map((item) => (
+            <div
+              key={item.name}
+              className="flex flex-col justify-between rounded-xl border border-amber-500/20 bg-white/[0.04] p-2.5"
+            >
+              <span className="text-[7.5px] font-semibold text-amber-300/90">
+                {item.status}
+              </span>
+              <div>
+                <p className="truncate text-[10px] font-bold text-white">
+                  {item.name}
+                </p>
+                <p className="font-mono text-[9px] text-emerald-300">
+                  {item.price}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-2.5 flex items-center justify-between text-[8.5px] text-amber-200/70">
+          <span>React 19 · Vite · Firebase</span>
+          <span>QR Order Tracking</span>
+        </div>
+      </div>
+    );
+  }
+
   if (type === "loket23") {
     return (
       <div className="flex h-full w-full flex-col bg-[#0F172A] p-4 text-left text-white select-none">
-        {/* Window bar */}
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
@@ -21,11 +217,10 @@ export default function ProjectMockup({ type }: ProjectMockupProps) {
             </span>
           </div>
           <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[9px] font-semibold text-emerald-300">
-            VERIFIED 98.4%
+            VERIFIED
           </span>
         </div>
 
-        {/* KPI Cards */}
         <div className="mt-3 grid grid-cols-3 gap-2">
           <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2">
             <p className="text-[8px] text-slate-400">PARTICIPANTS</p>
@@ -41,7 +236,6 @@ export default function ProjectMockup({ type }: ProjectMockupProps) {
           </div>
         </div>
 
-        {/* Table Preview */}
         <div className="mt-3 flex-1 overflow-hidden rounded-lg border border-white/10 bg-slate-900/80 p-2 text-[9px]">
           <div className="grid grid-cols-4 border-b border-white/10 pb-1 font-semibold text-slate-400">
             <span>NPM</span>
@@ -59,7 +253,9 @@ export default function ProjectMockup({ type }: ProjectMockupProps) {
               key={idx}
               className="grid grid-cols-4 items-center border-b border-white/5 py-1.5 text-slate-200 last:border-0"
             >
-              <span className="font-mono text-[8.5px] text-slate-300">{row[0]}</span>
+              <span className="font-mono text-[8.5px] text-slate-300">
+                {row[0]}
+              </span>
               <span className="truncate">{row[1]}</span>
               <span>
                 <span
@@ -73,131 +269,6 @@ export default function ProjectMockup({ type }: ProjectMockupProps) {
                 </span>
               </span>
               <span className="text-right font-mono text-[8.5px]">{row[3]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "database") {
-    return (
-      <div className="flex h-full w-full flex-col bg-[#0C1219] p-4 text-left text-white select-none">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="font-mono text-[10px] font-semibold text-emerald-400">
-            ERD · MySQL &amp; Oracle SQL
-          </span>
-          <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[8px] text-slate-300">
-            3NF SCHEMA
-          </span>
-        </div>
-
-        {/* ERD Visual */}
-        <div className="mt-3 grid flex-1 grid-cols-3 items-center gap-2.5">
-          <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-2 font-mono text-[8px]">
-            <p className="border-b border-emerald-500/30 pb-1 font-bold text-emerald-300">
-              tb_mahasiswa
-            </p>
-            <p className="mt-1 text-amber-300">PK id_mhs</p>
-            <p className="text-slate-300">nama_lengkap</p>
-            <p className="text-slate-300">prodi</p>
-          </div>
-          <div className="rounded-lg border border-blue-500/40 bg-blue-500/10 p-2 font-mono text-[8px]">
-            <p className="border-b border-blue-500/30 pb-1 font-bold text-blue-300">
-              tb_transaksi
-            </p>
-            <p className="mt-1 text-amber-300">PK id_trx</p>
-            <p className="text-cyan-300">FK id_mhs</p>
-            <p className="text-cyan-300">FK id_kursus</p>
-            <p className="text-slate-300">va_status</p>
-          </div>
-          <div className="rounded-lg border border-violet-500/40 bg-violet-500/10 p-2 font-mono text-[8px]">
-            <p className="border-b border-violet-500/30 pb-1 font-bold text-violet-300">
-              tb_kursus
-            </p>
-            <p className="mt-1 text-amber-300">PK id_kursus</p>
-            <p className="text-slate-300">judul_kelas</p>
-            <p className="text-slate-300">biaya</p>
-          </div>
-        </div>
-
-        {/* SQL Console */}
-        <div className="mt-2.5 rounded-lg border border-white/10 bg-black/50 p-2 font-mono text-[8.5px] leading-relaxed text-slate-300">
-          <span className="text-blue-400">SELECT</span> m.nama, k.judul, t.va_status{" "}
-          <span className="text-blue-400">FROM</span> tb_transaksi t{" "}
-          <span className="text-emerald-400">JOIN</span> tb_mahasiswa m{" "}
-          <span className="text-blue-400">ON</span> t.id_mhs = m.id_mhs;
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "analytics") {
-    const bars = [42, 65, 58, 82, 74, 95, 88];
-    return (
-      <div className="flex h-full w-full flex-col bg-[#121024] p-4 text-left text-white select-none">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="text-[10px] font-semibold text-violet-300">
-            Analytics · Registration &amp; Ops KPI
-          </span>
-          <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-[8px] font-bold text-violet-300">
-            +24.6% MoM
-          </span>
-        </div>
-
-        {/* Bar Chart */}
-        <div className="mt-4 flex flex-1 items-end justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 pt-6 pb-3">
-          {bars.map((height, idx) => (
-            <div key={idx} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-              <div
-                className="w-full rounded-t-md bg-gradient-to-t from-violet-600 to-cyan-400"
-                style={{ height: `${height}%` }}
-              />
-              <span className="text-[8px] text-slate-400">
-                {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"][idx]}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-2.5 flex items-center justify-between text-[9px] text-slate-300">
-          <span>Data Accuracy: <strong className="text-emerald-400">99.2%</strong></span>
-          <span>Clean Records: <strong className="text-white">1,840</strong></span>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === "archive") {
-    return (
-      <div className="flex h-full w-full flex-col bg-[#181410] p-4 text-left text-white select-none">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="text-[10px] font-semibold text-amber-300">
-            Digital Archive · Document Index
-          </span>
-          <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[8px] font-bold text-amber-300">
-            BNSP STANDARD
-          </span>
-        </div>
-
-        <div className="mt-3 space-y-2 flex-1">
-          {[
-            { code: "ADM-2026-01", name: "Rekap_VA_Workshop_Batch04.xlsx", tag: "FINANCE" },
-            { code: "ADM-2026-02", name: "Daftar_Peserta_Kursus_UG.csv", tag: "DATABASE" },
-            { code: "CNT-2022-08", name: "Naskah_Spotify_Digital_Ep08.docx", tag: "SCRIPT" },
-            { code: "RPT-2026-03", name: "Laporan_Mingguan_Presentasi.pptx", tag: "REPORT" },
-          ].map((doc) => (
-            <div
-              key={doc.code}
-              className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[9px]"
-            >
-              <div className="min-w-0">
-                <p className="truncate font-semibold text-slate-100">{doc.name}</p>
-                <p className="font-mono text-[8px] text-slate-400">{doc.code}</p>
-              </div>
-              <span className="ml-2 shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[7.5px] font-bold text-amber-300">
-                {doc.tag}
-              </span>
             </div>
           ))}
         </div>
@@ -221,7 +292,7 @@ export default function ProjectMockup({ type }: ProjectMockupProps) {
           RAFLY ARRASYID
         </p>
         <p className="mt-1 text-[10px] font-medium text-cyan-300">
-          Next.js · TypeScript · Tailwind · ID / EN
+          3D Lanyard · Next.js · TypeScript · ID / EN
         </p>
       </div>
 

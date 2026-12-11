@@ -16,17 +16,17 @@ interface TechIconItem {
 }
 
 const TECH_STACK_ICONS: TechIconItem[] = [
+  { name: "Laravel", short: "LVL", color: "#FF2D20", bg: "rgba(255,45,32,0.14)" },
+  { name: "PHP", short: "PHP", color: "#777BB4", bg: "rgba(119,123,180,0.16)" },
   { name: "MySQL", short: "SQL", color: "#00758F", bg: "rgba(0,117,143,0.14)" },
   { name: "Oracle SQL", short: "ORA", color: "#F80000", bg: "rgba(248,0,0,0.13)" },
-  { name: "PHP", short: "PHP", color: "#777BB4", bg: "rgba(119,123,180,0.16)" },
+  { name: "React", short: "RCT", color: "#38BDF8", bg: "rgba(56,189,248,0.15)" },
   { name: "Next.js", short: "NX", color: "#E5E7EB", bg: "rgba(148,163,184,0.16)" },
   { name: "TypeScript", short: "TS", color: "#3178C6", bg: "rgba(49,120,198,0.16)" },
-  { name: "HTML5", short: "H5", color: "#E34F26", bg: "rgba(227,79,38,0.15)" },
-  { name: "CSS3 / Tailwind", short: "TW", color: "#06B6D4", bg: "rgba(6,182,212,0.15)" },
-  { name: "JavaScript", short: "JS", color: "#F7DF1E", bg: "rgba(247,223,30,0.14)" },
+  { name: "Tailwind CSS", short: "TW", color: "#06B6D4", bg: "rgba(6,182,212,0.15)" },
   { name: "Microsoft Excel", short: "XLS", color: "#217346", bg: "rgba(33,115,70,0.16)" },
-  { name: "Word & PPT", short: "DOC", color: "#2B579A", bg: "rgba(43,87,154,0.16)" },
   { name: "Google Workspace", short: "GWS", color: "#4285F4", bg: "rgba(66,133,244,0.15)" },
+  { name: "Firebase", short: "FB", color: "#F59E0B", bg: "rgba(245,158,11,0.15)" },
   { name: "Git & GitHub", short: "GIT", color: "#F05032", bg: "rgba(240,80,50,0.15)" },
 ];
 

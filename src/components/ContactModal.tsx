@@ -9,6 +9,7 @@ import {
   FileText,
   Mail,
   MessageCircle,
+  Send,
   X,
 } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/portfolio";
@@ -50,7 +51,12 @@ export default function ContactModal({
   open,
   onClose,
 }: ContactModalProps) {
+  const [tab, setTab] = useState<"quick" | "form">("quick");
   const [copied, setCopied] = useState(false);
+  const [senderName, setSenderName] = useState("");
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sentNotice, setSentNotice] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -61,6 +67,34 @@ export default function ContactModal({
       setCopied(false);
     }
   };
+
+  const handleSendViaEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!senderName.trim() || !message.trim()) return;
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${senderName.trim()}`
+    );
+    const body = encodeURIComponent(
+      `Halo Rafly,\n\nNama: ${senderName.trim()}\nEmail: ${senderEmail.trim() || "-"}\n\nPesan:\n${message.trim()}`
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    setSentNotice(true);
+    setTimeout(() => setSentNotice(false), 3500);
+  };
+
+  const handleSendViaWhatsApp = () => {
+    if (!senderName.trim() || !message.trim()) return;
+    const text = encodeURIComponent(
+      `Halo Rafly, saya ${senderName.trim()}${
+        senderEmail.trim() ? ` (${senderEmail.trim()})` : ""
+      }.\n\n${message.trim()}`
+    );
+    window.open(`${PROFILE.whatsappUrl}?text=${text}`, "_blank", "noopener,noreferrer");
+    setSentNotice(true);
+    setTimeout(() => setSentNotice(false), 3500);
+  };
+
+  const formReady = senderName.trim().length > 0 && message.trim().length > 0;
 
   return (
     <AnimatePresence>
@@ -78,7 +112,7 @@ export default function ContactModal({
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-3xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#11131A] sm:p-7"
+            className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/15 dark:bg-[#11131A] sm:p-7"
           >
             <button
               type="button"
@@ -92,107 +126,208 @@ export default function ContactModal({
             <p className="text-[10px] font-semibold tracking-[0.22em] text-blue-600 dark:text-blue-400">
               {UI_COPY.contactModal.eyebrow[lang]}
             </p>
-            <h3 className="mt-2 font-display text-2xl font-bold text-[#111318] dark:text-white">
+            <h3 className="mt-2 pr-8 font-display text-2xl font-bold text-[#111318] dark:text-white">
               {UI_COPY.contactModal.title[lang]}
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
               {UI_COPY.contactModal.subtitle[lang]}
             </p>
 
-            {/* Quick Copy Email Box */}
-            <div className="mt-5 flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
-              <div className="min-w-0">
-                <p className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-400">
-                  EMAIL
-                </p>
-                <p className="truncate text-xs font-semibold text-[#111318] dark:text-white">
-                  {PROFILE.email}
-                </p>
-              </div>
+            {/* Tab Switcher: Quick Links vs Direct Message Form */}
+            <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-black/10 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/[0.04]">
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                className="ml-3 inline-flex shrink-0 items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#111318] transition-colors hover:bg-neutral-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                onClick={() => setTab("quick")}
+                className={`rounded-xl py-2 text-xs font-semibold transition-all ${
+                  tab === "quick"
+                    ? "bg-white text-[#111318] shadow-sm dark:bg-white dark:text-[#090A0F]"
+                    : "text-neutral-600 hover:text-[#111318] dark:text-neutral-400 dark:hover:text-white"
+                }`}
               >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    {UI_COPY.contactModal.copied[lang]}
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    {UI_COPY.contactModal.copyEmail[lang]}
-                  </>
-                )}
+                {UI_COPY.contactModal.tabQuick[lang]}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("form")}
+                className={`rounded-xl py-2 text-xs font-semibold transition-all ${
+                  tab === "form"
+                    ? "bg-white text-[#111318] shadow-sm dark:bg-white dark:text-[#090A0F]"
+                    : "text-neutral-600 hover:text-[#111318] dark:text-neutral-400 dark:hover:text-white"
+                }`}
+              >
+                {UI_COPY.contactModal.tabForm[lang]}
               </button>
             </div>
 
-            {/* Direct Links */}
-            <div className="mt-4 space-y-2.5">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="flex items-center justify-between rounded-2xl bg-[#111318] px-4 py-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#090A0F]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4" />
-                  {UI_COPY.contactModal.emailLabel[lang]}
-                </span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+            {tab === "quick" ? (
+              <>
+                {/* Quick Copy Email Box */}
+                <div className="mt-4 flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-400">
+                      EMAIL
+                    </p>
+                    <p className="truncate text-xs font-semibold text-[#111318] dark:text-white">
+                      {PROFILE.email}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="ml-3 inline-flex shrink-0 items-center gap-1 rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#111318] transition-colors hover:bg-neutral-100 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        {UI_COPY.contactModal.copied[lang]}
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        {UI_COPY.contactModal.copyEmail[lang]}
+                      </>
+                    )}
+                  </button>
+                </div>
 
-              <a
-                href={PROFILE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <MessageCircle className="h-4 w-4 text-emerald-500" />
-                  {UI_COPY.contactModal.waLabel[lang]} ({PROFILE.phone})
-                </span>
-                <ArrowUpRight className="h-4 w-4 opacity-60" />
-              </a>
+                {/* Direct Links */}
+                <div className="mt-3.5 space-y-2.5">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="flex items-center justify-between rounded-2xl bg-[#111318] px-4 py-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#090A0F]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Mail className="h-4 w-4" />
+                      {UI_COPY.contactModal.emailLabel[lang]}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
 
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <LinkedInIcon className="h-4 w-4 text-blue-500" />
-                  {UI_COPY.contactModal.linkedinLabel[lang]}
-                </span>
-                <ArrowUpRight className="h-4 w-4 opacity-60" />
-              </a>
+                  <a
+                    href={PROFILE.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <MessageCircle className="h-4 w-4 text-emerald-500" />
+                      {UI_COPY.contactModal.waLabel[lang]} ({PROFILE.phone})
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 opacity-60" />
+                  </a>
 
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <GitHubIcon className="h-4 w-4 text-[#111318] dark:text-white" />
-                  {UI_COPY.contactModal.githubLabel[lang]}
-                </span>
-                <ArrowUpRight className="h-4 w-4 opacity-60" />
-              </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <LinkedInIcon className="h-4 w-4 text-blue-500" />
+                      {UI_COPY.contactModal.linkedinLabel[lang]}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 opacity-60" />
+                  </a>
 
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <FileText className="h-4 w-4 text-amber-500" />
-                  {UI_COPY.contactModal.cvLabel[lang]}
-                </span>
-                <ArrowUpRight className="h-4 w-4 opacity-60" />
-              </a>
-            </div>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <GitHubIcon className="h-4 w-4 text-[#111318] dark:text-white" />
+                      {UI_COPY.contactModal.githubLabel[lang]}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 opacity-60" />
+                  </a>
+
+                  <a
+                    href={PROFILE.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 text-xs font-semibold text-[#111318] transition-colors hover:bg-black/[0.06] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <FileText className="h-4 w-4 text-amber-500" />
+                      {UI_COPY.contactModal.cvLabel[lang]}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 opacity-60" />
+                  </a>
+                </div>
+              </>
+            ) : (
+              <form onSubmit={handleSendViaEmail} className="mt-4 space-y-3.5">
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+                    {UI_COPY.contactModal.form.nameLabel[lang]} *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={senderName}
+                    onChange={(e) => setSenderName(e.target.value)}
+                    placeholder={UI_COPY.contactModal.form.namePlaceholder[lang]}
+                    className="mt-1.5 w-full rounded-xl border border-black/12 bg-black/[0.02] px-3.5 py-2.5 text-xs text-[#111318] placeholder:text-neutral-400 focus:border-blue-500 focus:outline-none dark:border-white/12 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-neutral-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+                    {UI_COPY.contactModal.form.emailLabel[lang]}
+                  </label>
+                  <input
+                    type="email"
+                    value={senderEmail}
+                    onChange={(e) => setSenderEmail(e.target.value)}
+                    placeholder={UI_COPY.contactModal.form.emailPlaceholder[lang]}
+                    className="mt-1.5 w-full rounded-xl border border-black/12 bg-black/[0.02] px-3.5 py-2.5 text-xs text-[#111318] placeholder:text-neutral-400 focus:border-blue-500 focus:outline-none dark:border-white/12 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-neutral-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-700 dark:text-neutral-300">
+                    {UI_COPY.contactModal.form.messageLabel[lang]} *
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={
+                      UI_COPY.contactModal.form.messagePlaceholder[lang]
+                    }
+                    className="mt-1.5 w-full resize-none rounded-xl border border-black/12 bg-black/[0.02] px-3.5 py-2.5 text-xs text-[#111318] placeholder:text-neutral-400 focus:border-blue-500 focus:outline-none dark:border-white/12 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-neutral-500"
+                  />
+                </div>
+
+                {sentNotice && (
+                  <p className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    {UI_COPY.contactModal.form.successMsg[lang]}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                  <button
+                    type="submit"
+                    disabled={!formReady}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-white dark:text-[#090A0F]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    {UI_COPY.contactModal.form.sendEmailBtn[lang]}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!formReady}
+                    onClick={handleSendViaWhatsApp}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {UI_COPY.contactModal.form.sendWaBtn[lang]}
+                  </button>
+                </div>
+              </form>
+            )}
           </motion.div>
         </motion.div>
       )}

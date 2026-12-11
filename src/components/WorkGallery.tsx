@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
+  Lock,
   Sparkles,
   X,
 } from "lucide-react";
@@ -236,7 +237,10 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                           : "border-black/10 dark:border-white/10"
                       }`}
                     >
-                      <ProjectMockup type={project.mockupType} />
+                      <ProjectMockup
+                        type={project.mockupType}
+                        imageUrl={project.imageUrl}
+                      />
                       {!isCenter && (
                         <div className="pointer-events-none absolute inset-0 bg-black/25 dark:bg-black/40" />
                       )}
@@ -338,7 +342,10 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                 className="group cursor-pointer overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#11131A]"
               >
                 <div className="h-52 w-full overflow-hidden border-b border-black/8 dark:border-white/10">
-                  <ProjectMockup type={project.mockupType} />
+                  <ProjectMockup
+                    type={project.mockupType}
+                    imageUrl={project.imageUrl}
+                  />
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
@@ -405,8 +412,11 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
               </h3>
 
               {/* Preview */}
-              <div className="mt-5 h-56 w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
-                <ProjectMockup type={selectedProject.mockupType} />
+              <div className="mt-5 h-56 w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 sm:h-64">
+                <ProjectMockup
+                  type={selectedProject.mockupType}
+                  imageUrl={selectedProject.imageUrl}
+                />
               </div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -475,15 +485,24 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
-                    <a
-                      href={selectedProject.repoUrl ?? PROFILE.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#090A0F]"
-                    >
-                      {UI_COPY.work.modal.github[lang]}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                    {selectedProject.isPrivateRepo ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-black/[0.04] px-3.5 py-2 text-xs font-semibold text-neutral-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-neutral-300">
+                        <Lock className="h-3.5 w-3.5" />
+                        {UI_COPY.work.modal.privateRepo[lang]}
+                      </span>
+                    ) : (
+                      <a
+                        href={selectedProject.repoUrl ?? PROFILE.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#111318] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#090A0F]"
+                      >
+                        {selectedProject.repoUrl
+                          ? UI_COPY.work.modal.github[lang]
+                          : UI_COPY.work.modal.githubProfile[lang]}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

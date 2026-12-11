@@ -15,7 +15,9 @@ export interface ProjectItem {
   role: LocalizedText;
   tech: string[];
   accent: string;
-  mockupType: "loket23" | "database" | "analytics" | "archive" | "portfolio";
+  mockupType: "anyrun" | "eventku" | "mpl" | "tokokue" | "loket23" | "portfolio";
+  imageUrl?: string;
+  isPrivateRepo?: boolean;
   problem: LocalizedText;
   solution: LocalizedText;
   highlights: {
@@ -76,21 +78,21 @@ export const UI_COPY = {
         value: { id: "S1 Sistem Informasi", en: "B.Sc. Info Systems" },
       },
       {
-        label: { id: "FOKUS UTAMA", en: "CORE FOCUS" },
-        value: { id: "Web, DB & Data", en: "Web, DB & Data" },
+        label: { id: "PROYEK NYATA", en: "BUILT PROJECTS" },
+        value: { id: "6+ Web & Data", en: "6+ Web & Data" },
       },
       {
         label: { id: "SERTIFIKASI", en: "CERTIFIED" },
-        value: { id: "BNSP Admin", en: "BNSP Office Admin" },
+        value: { id: "BNSP Office Admin", en: "BNSP Office Admin" },
       },
     ],
     bioParagraph1: {
-      id: "Saya adalah lulusan SMK Negeri 15 Jakarta jurusan Otomatisasi Tata Kelola Perkantoran dan saat ini menempuh pendidikan S-1 Sistem Informasi di Universitas Gunadarma. Saya memiliki fondasi kuat di bidang administrasi perkantoran, pengarsipan dokumen, serta pengelolaan data yang terstruktur.",
-      en: "I am an Office Administration graduate from SMK Negeri 15 Jakarta and currently pursuing a Bachelor's degree in Information Systems at Universitas Gunadarma. I combine a strong foundation in structured office administration and document archiving with hands-on technical growth in IT.",
+      id: "Saya adalah lulusan SMK Negeri 15 Jakarta jurusan Otomatisasi Tata Kelola Perkantoran (rata-rata rapor 83.29) dan saat ini menempuh pendidikan S-1 Sistem Informasi di Universitas Gunadarma. Saya memadukan fondasi administrasi perkantoran tersertifikasi BNSP dengan pengembangan aplikasi web full-stack.",
+      en: "I am an Office Administration graduate from SMK Negeri 15 Jakarta and currently pursuing a Bachelor's degree in Information Systems at Universitas Gunadarma. I bridge BNSP-certified structured office administration with hands-on full-stack web development and data analysis.",
     },
     bioParagraph2: {
-      id: "Saat ini saya aktif di Lembaga Pengembangan Universitas Gunadarma (LOKET23) mengelola rekapan pembayaran Virtual Account, pendataan peserta workshop, serta mendalami pengembangan web, analisis data, dan manajemen database menggunakan MySQL, Oracle SQL, dan PHP.",
-      en: "Currently active at Lembaga Pengembangan Universitas Gunadarma (LOKET23) handling Virtual Account payment recaps, workshop participant databases, and social media administration—while deepening my expertise in Web Development, Data Analysis, and relational databases with MySQL, Oracle SQL, and PHP.",
+      id: "Saat ini saya aktif di Lembaga Pengembangan Universitas Gunadarma (LOKET23) mengelola rekapan pembayaran Virtual Account, pendataan peserta workshop, serta membangun aplikasi web & database menggunakan Laravel, React, Next.js, PHP, MySQL, dan Oracle SQL, sekaligus melakukan analisis data statistik menggunakan Excel.",
+      en: "Currently active at Lembaga Pengembangan Universitas Gunadarma (LOKET23) managing Virtual Account payment recaps and workshop participant databases—while building full-stack web apps and relational databases with Laravel, React, Next.js, PHP, MySQL, and Oracle SQL, plus statistical data analysis in Excel.",
     },
     resumePrompt: {
       id: "Ingin tahu lebih lengkap soal pengalaman & riwayat saya?",
@@ -105,8 +107,8 @@ export const UI_COPY = {
       {
         label: { id: "Membangun", en: "Building" },
         text: {
-          id: "Sistem web & database (PHP, SQL, Next.js)",
-          en: "Web & database systems (PHP, SQL, Next.js)",
+          id: "Platform web Laravel, React, Next.js & MySQL",
+          en: "Full-stack Laravel, React, Next.js & MySQL apps",
         },
         icon: "code",
       },
@@ -119,10 +121,10 @@ export const UI_COPY = {
         icon: "database",
       },
       {
-        label: { id: "Mendalami", en: "Learning" },
+        label: { id: "Menganalisis", en: "Analyzing" },
         text: {
-          id: "Data Analytics & Arsitektur Database",
-          en: "Data Analytics & Database Architecture",
+          id: "Analisis statistik, korelasi & visualisasi data",
+          en: "Statistical analysis, correlation & data visuals",
         },
         icon: "chart",
       },
@@ -140,8 +142,8 @@ export const UI_COPY = {
         },
         org: "Lembaga Pengembangan Universitas Gunadarma",
         desc: {
-          id: "Rekapan Virtual Account, rekapan pembayaran workshop, pendataan peserta kursus, & admin Instagram.",
-          en: "Virtual Account & workshop payment recaps, course participant data tracking, & Instagram admin.",
+          id: "Mengelola rekapan Virtual Account, rekapan pembayaran workshop, pendataan ratusan mahasiswa peserta kursus, serta admin Instagram resmi.",
+          en: "Managing Virtual Account & workshop payment recaps, structured student participant databases, and official Instagram administration.",
         },
       },
       {
@@ -152,8 +154,8 @@ export const UI_COPY = {
         },
         org: "Universitas Gunadarma",
         desc: {
-          id: "Fokus pada pengembangan sistem web, manajemen basis data (MySQL, Oracle SQL), dan analisis data.",
-          en: "Focused on web information systems, relational database management (MySQL, Oracle SQL), and data analysis.",
+          id: "Membangun proyek full-stack Laravel/React, perancangan database (MySQL, Oracle SQL, SQLite), dan studi analisis data statistik.",
+          en: "Building full-stack Laravel/React systems, relational databases (MySQL, Oracle SQL, SQLite), and statistical data analysis projects.",
         },
       },
       {
@@ -164,8 +166,8 @@ export const UI_COPY = {
         },
         org: "Mandiri Digital Universe",
         desc: {
-          id: "Menulis naskah konten media digital (Spotify) dan menyusun laporan mingguan berbentuk presentasi.",
-          en: "Wrote scripts for digital media content (Spotify) and prepared structured weekly presentation reports.",
+          id: "Menulis naskah konten media digital (Spotify) secara berkala dan menyusun laporan evaluasi mingguan dalam bentuk presentasi.",
+          en: "Authored regular digital media content scripts (Spotify) and compiled structured weekly presentation reports.",
         },
       },
     ],
@@ -174,8 +176,8 @@ export const UI_COPY = {
     eyebrow: { id: "KAPABILITAS SAYA", en: "MY CAPABILITIES" },
     headline: { id: "Yang Bisa Saya Lakukan", en: "What I Can Do" },
     subtitle: {
-      id: "Saya memadukan ketelitian administrasi, perancangan database, dan pengembangan web untuk membangun sistem serta laporan data yang rapi dan akurat.",
-      en: "I combine structured administration, relational database design, and web development to build reliable systems and clean, actionable data workflows.",
+      id: "Saya memadukan pengembangan web full-stack, perancangan database relasional, analisis data, dan ketelitian administrasi untuk membangun solusi digital yang siap pakai.",
+      en: "I combine full-stack web development, relational database architecture, statistical data analysis, and structured administration to build reliable digital solutions.",
     },
     cards: [
       {
@@ -183,22 +185,22 @@ export const UI_COPY = {
         kicker: { id: "WEB & DATABASE", en: "WEB & DATABASE" },
         title: {
           id: "Pengembangan Web & Manajemen Database",
-          en: "Web Development & Database Systems",
+          en: "Full-Stack Web & Database Systems",
         },
         description: {
-          id: "Membangun aplikasi web fungsional, sistem CRUD, serta merancang struktur database relasional yang terorganisir, aman, dan mudah di-query untuk mendukung kebutuhan operasional.",
-          en: "Building functional web applications, CRUD systems, and well-structured relational database schemas that keep operational data organized, accurate, and easy to query.",
+          id: "Membangun aplikasi web end-to-end (event platform, ticketing QRIS, toko online real-time) serta merancang skema database relasional MySQL, Oracle SQL, dan SQLite yang terstruktur.",
+          en: "Building end-to-end web applications (event platforms, QRIS ticketing, real-time storefronts) alongside clean, normalized MySQL, Oracle SQL, and SQLite relational schemas.",
         },
         tags: [
-          "Web Development",
+          "Laravel 10 / 12",
+          "PHP 8",
+          "React & Next.js",
+          "TypeScript",
           "MySQL",
           "Oracle SQL",
-          "PHP",
-          "Database Design",
-          "ERD & Normalization",
-          "SQL Querying",
-          "Next.js & React",
-          "HTML / CSS / JS",
+          "SQLite & Firebase",
+          "Tailwind CSS",
+          "Midtrans QRIS",
         ],
       },
       {
@@ -209,19 +211,19 @@ export const UI_COPY = {
           en: "Data Analysis & Digital Administration",
         },
         description: {
-          id: "Mengolah dan memvalidasi data transaksi, menyusun rekapan pembayaran maupun laporan berkala, mengarsipkan dokumen secara sistematis, serta menjaga alur kerja tim tetap efisien.",
-          en: "Cleaning and validating operational records, compiling payment & workshop recaps, organizing digital archives, and producing clear analytical reports for daily operations.",
+          id: "Melakukan analisis korelasi statistik, pembersihan & validasi data transaksi, rekapan pembayaran Virtual Account, pengarsipan dokumen terstandar BNSP, serta pelaporan berkala.",
+          en: "Performing statistical correlation analysis, transaction data validation, Virtual Account payment recaps, BNSP-standard digital archiving, and executive reporting.",
         },
         tags: [
-          "Data Recap & Validation",
-          "Data Analysis",
+          "Statistical Analysis",
+          "Spearman Correlation",
           "Microsoft Excel",
-          "Microsoft Word & PPT",
-          "Google Sheets & Docs",
+          "Data Visualization",
+          "Google Workspace",
           "Virtual Account Recap",
           "Document Archiving",
           "Office Administration",
-          "Social Media Admin",
+          "Weekly Reporting",
         ],
       },
     ],
@@ -230,8 +232,8 @@ export const UI_COPY = {
     eyebrow: { id: "KARYA PILIHAN", en: "SELECTED WORK" },
     headline: { id: "Galeri Proyek", en: "Work Gallery" },
     subtitle: {
-      id: "Kumpulan sistem web, rancangan database, dan alur kerja data & administrasi yang saya bangun dan kelola.",
-      en: "A collection of web systems, database architectures, and data & administration workflows I've built and managed.",
+      id: "Proyek nyata yang saya bangun di GitHub dan kelola langsung—mencakup aplikasi web full-stack, database, analisis data statistik, dan operasional.",
+      en: "Real projects I've built on GitHub and managed in production—spanning full-stack web apps, databases, statistical data analysis, and operations.",
     },
     viewMore: { id: "Lihat Semua Proyek", en: "View All Projects" },
     viewLess: { id: "Mode Carousel 3D", en: "3D Carousel View" },
@@ -246,7 +248,9 @@ export const UI_COPY = {
       solution: { id: "Solusi & Pendekatan", en: "Solution & Approach" },
       highlights: { id: "Poin Utama", en: "Key Highlights" },
       techStack: { id: "Teknologi & Tools", en: "Tech & Tools" },
-      github: { id: "Lihat GitHub Saya", en: "View My GitHub" },
+      github: { id: "Lihat Kode di GitHub", en: "View Code on GitHub" },
+      githubProfile: { id: "Lihat Profil GitHub", en: "Visit GitHub Profile" },
+      privateRepo: { id: "Repo Privat (Studi Kasus)", en: "Private Repo (Case Study)" },
       demo: { id: "Live Demo", en: "Live Demo" },
       close: { id: "Tutup", en: "Close" },
     },
@@ -255,16 +259,38 @@ export const UI_COPY = {
     eyebrow: { id: "MARI BERKOLABORASI", en: "LET'S CONNECT" },
     title: { id: "Hubungi Rafly Arrasyid", en: "Get in Touch with Rafly" },
     subtitle: {
-      id: "Terbuka untuk peluang magang, freelance, proyek web & database, maupun posisi administrasi dan data analyst.",
+      id: "Terbuka untuk peluang magang, freelance, proyek web & database, maupun posisi data analyst dan administrasi.",
       en: "Open for internships, freelance projects, web & database development, as well as data analyst and administration roles.",
     },
+    tabQuick: { id: "Kontak Cepat", en: "Quick Links" },
+    tabForm: { id: "Kirim Pesan", en: "Send Message" },
     emailLabel: { id: "Kirim Email Langsung", en: "Send Direct Email" },
     waLabel: { id: "Chat via WhatsApp", en: "Chat on WhatsApp" },
     linkedinLabel: { id: "Kunjungi LinkedIn", en: "Connect on LinkedIn" },
-    githubLabel: { id: "Kunjungi GitHub (@RaflyArrasyud)", en: "Visit GitHub (@RaflyArrasyud)" },
+    githubLabel: {
+      id: "Kunjungi GitHub (@RaflyArrasyud)",
+      en: "Visit GitHub (@RaflyArrasyud)",
+    },
     cvLabel: { id: "Unduh CV (PDF)", en: "Download Resume (PDF)" },
     copyEmail: { id: "Salin Email", en: "Copy Email" },
     copied: { id: "Tersalin!", en: "Copied!" },
+    form: {
+      nameLabel: { id: "Nama Anda", en: "Your Name" },
+      namePlaceholder: { id: "Contoh: Budi Santoso / HRD", en: "e.g., Alex Morgan / Recruiter" },
+      emailLabel: { id: "Email Anda", en: "Your Email" },
+      emailPlaceholder: { id: "nama@perusahaan.com", en: "name@company.com" },
+      messageLabel: { id: "Pesan", en: "Message" },
+      messagePlaceholder: {
+        id: "Ceritakan singkat proyek, posisi magang, atau kebutuhan kolaborasi Anda...",
+        en: "Tell me briefly about your project, internship, or collaboration opportunity...",
+      },
+      sendEmailBtn: { id: "Kirim via Email", en: "Send via Email" },
+      sendWaBtn: { id: "Kirim via WhatsApp", en: "Send via WhatsApp" },
+      successMsg: {
+        id: "Pesan siap dikirim! Aplikasi pesan Anda akan terbuka secara otomatis.",
+        en: "Message ready! Your messaging app will open automatically.",
+      },
+    },
   },
   footer: {
     rights: {
@@ -281,7 +307,7 @@ export const TRAIT_CARDS: TraitCard[] = [
     tag: "01 / TRAIT",
     title: { id: "Detail-Oriented", en: "Detail-Oriented" },
     description: {
-      id: "Teliti dalam validasi data, rekapan pembayaran Virtual Account, dan konsistensi struktur tabel.",
+      id: "Teliti dalam validasi data, rekapan pembayaran Virtual Account, dan konsistensi struktur database.",
       en: "Meticulous in validating operational data, Virtual Account recaps, and database integrity.",
     },
     accent: "from-blue-500/20 to-cyan-500/10",
@@ -301,18 +327,18 @@ export const TRAIT_CARDS: TraitCard[] = [
     tag: "03 / TRAIT",
     title: { id: "Berbasis Data", en: "Data-Driven" },
     description: {
-      id: "Mengubah data mentah peserta & transaksi menjadi ringkasan laporan yang mudah dipahami.",
-      en: "Turning raw participant and transaction records into clear, decision-ready summaries.",
+      id: "Mengubah dataset mentah dan data operasional menjadi analisis statistik serta insight yang jelas.",
+      en: "Turning raw datasets and operational records into statistical analysis and clear insights.",
     },
     accent: "from-violet-500/20 to-indigo-500/10",
   },
   {
     id: "adaptable",
     tag: "04 / TRAIT",
-    title: { id: "Cepat Beradaptasi", en: "Fast Learner" },
+    title: { id: "Full-Stack Builder", en: "Full-Stack Builder" },
     description: {
-      id: "Terus berkembang dari administrasi perkantoran menuju web development, SQL, dan data analytics.",
-      en: "Continuously bridging office administration with modern web development, SQL, and analytics.",
+      id: "Terus berkembang membangun aplikasi nyata dari Laravel + MySQL hingga React, Next.js, dan analitik.",
+      en: "Continuously shipping real-world apps from Laravel + MySQL to React, Next.js, and analytics.",
     },
     accent: "from-amber-500/20 to-orange-500/10",
   },
@@ -320,14 +346,183 @@ export const TRAIT_CARDS: TraitCard[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "anyrun-id",
+    title: {
+      id: "ANYRUN.id — Event Discovery & Ecosystem Platform",
+      en: "ANYRUN.id — Event Discovery & Ecosystem Platform",
+    },
+    shortDesc: {
+      id: "Platform full-stack penemuan, promosi, dan ekosistem event berbasis Laravel 12, Inertia.js (React + TypeScript), Tailwind CSS v4, dan MySQL.",
+      en: "Full-stack event discovery, promotion, and ecosystem platform built with Laravel 12, Inertia.js (React + TypeScript), Tailwind CSS v4, and MySQL.",
+    },
+    category: "web-db",
+    categoryLabel: { id: "Full-Stack & Database", en: "Full-Stack & Database" },
+    year: "2026",
+    role: {
+      id: "Full-Stack Web Developer",
+      en: "Full-Stack Web Developer",
+    },
+    tech: ["Laravel 12", "Inertia React", "TypeScript", "Tailwind v4", "MySQL", "PHP 8.4"],
+    accent: "#3B82F6",
+    mockupType: "anyrun",
+    isPrivateRepo: true,
+    problem: {
+      id: "Penyelenggara event dan peserta membutuhkan satu platform terpadu dengan performa SPA modern, manajemen multi-role, dan struktur database relasional yang rapi.",
+      en: "Event organizers and attendees needed a unified platform combining SPA-like responsiveness, multi-role management, and a scalable relational database.",
+    },
+    solution: {
+      id: "Membangun arsitektur modern menggunakan Laravel 12 sebagai backend API/routing, Inertia.js dengan React + TypeScript di frontend, serta database MySQL terstruktur lengkap dengan seeder peran Super Admin.",
+      en: "Engineered a modern stack pairing Laravel 12 backend services with Inertia.js (React + TypeScript) on the frontend and a structured MySQL schema with role-based access.",
+    },
+    highlights: {
+      id: [
+        "Arsitektur full-stack Laravel 12 + Inertia React + TypeScript + Tailwind v4",
+        "Manajemen database relasional MySQL dengan migrasi & seeder terstruktur",
+        "Dirancang untuk katalog penemuan event, promosi, dan ekosistem komunitas",
+      ],
+      en: [
+        "Modern Laravel 12 + Inertia React + TypeScript + Tailwind v4 architecture",
+        "Structured MySQL relational schema with clean migrations and seeders",
+        "Built for event discovery, promotion, and multi-role ecosystem management",
+      ],
+    },
+  },
+  {
+    id: "eventku",
+    title: {
+      id: "EventKu — Sistem Manajemen Event & Tiket QRIS",
+      en: "EventKu — Event Management & QRIS Ticketing System",
+    },
+    shortDesc: {
+      id: "Aplikasi manajemen event lengkap berbasis Laravel 10 & SQLite dengan pemesanan tiket, integrasi Midtrans QRIS sandbox, check-in QR, dan sertifikat A4 terverifikasi.",
+      en: "Complete Laravel 10 & SQLite event management system featuring Midtrans QRIS sandbox ticketing, one-time QR check-in, A4 certificate generation, and role dashboards.",
+    },
+    category: "web-db",
+    categoryLabel: { id: "Web & Database", en: "Web & Database" },
+    year: "2026",
+    role: {
+      id: "Web & Database Developer",
+      en: "Web & Database Developer",
+    },
+    tech: ["Laravel 10", "PHP 8.3", "Blade", "Tailwind CSS", "Alpine.js", "SQLite", "Midtrans QRIS"],
+    accent: "#10B981",
+    mockupType: "eventku",
+    repoUrl: "https://github.com/RaflyArrasyud/EVENTKU",
+    problem: {
+      id: "Pengelolaan pendaftaran event, verifikasi pembayaran, check-in kehadiran, dan penerbitan sertifikat peserta sering terpisah di banyak tools manual.",
+      en: "Event registration, payment verification, attendance check-in, and certificate issuance are often fragmented across disconnected manual tools.",
+    },
+    solution: {
+      id: "Membangun sistem terintegrasi dengan 3 peran (Peserta, Organizer, Admin), pembayaran Midtrans QRIS sandbox, tiket QR sekali pakai, generator sertifikat A4 landscape dengan verifikasi publik, dan helpdesk polling.",
+      en: "Built an all-in-one system with 3 roles (Attendee, Organizer, Admin), Midtrans QRIS sandbox checkout, single-use QR check-in tickets, verifiable A4 certificates, and a responsive dark/light helpdesk.",
+    },
+    highlights: {
+      id: [
+        "Katalog event lengkap dengan pencarian, filter kategori, dan pengurutan",
+        "Integrasi pembayaran QRIS Midtrans sandbox + detail transaksi WIB",
+        "Tiket QR check-in satu kali & sertifikat A4 landscape dengan link verifikasi publik",
+      ],
+      en: [
+        "Full event catalog with search, category filtering, and sorting",
+        "Midtrans QRIS sandbox payment flow with transaction timestamps & ticket expiry",
+        "Single-use QR check-in tickets & publicly verifiable A4 landscape certificates",
+      ],
+    },
+  },
+  {
+    id: "mpl-spearman",
+    title: {
+      id: "Analisis Korelasi Spearman — MPL Indonesia Season 17",
+      en: "Spearman Correlation Analysis — MPL Indonesia Season 17",
+    },
+    shortDesc: {
+      id: "Studi analisis data statistik di Microsoft Excel untuk mengukur hubungan peringkat Regular Season terhadap hasil Playoff MPL ID S17 menggunakan Spearman Rank Correlation.",
+      en: "Statistical data analysis in Microsoft Excel measuring the correlation between Regular Season standings and Playoff outcomes in MPL Indonesia Season 17 via Spearman Rank Correlation.",
+    },
+    category: "data-admin",
+    categoryLabel: { id: "Data Analysis", en: "Data Analysis" },
+    year: "2026",
+    role: {
+      id: "Data Analyst",
+      en: "Data Analyst",
+    },
+    tech: ["Microsoft Excel", "Spearman Correlation", "CORREL()", "Scatter Plot", "Statistics"],
+    accent: "#8B5CF6",
+    mockupType: "mpl",
+    imageUrl: "/images/projects/mpl-s17.png",
+    repoUrl: "https://github.com/RaflyArrasyud/MPL-S17-Spearman-Correlation",
+    problem: {
+      id: "Apakah dominasi tim pada fase Regular Season MPL Indonesia Season 17 (seperti ONIC di peringkat #1) benar-benar menjamin kesuksesan di babak Playoff eliminasi?",
+      en: "Does Regular Season dominance in MPL Indonesia Season 17 (e.g., ONIC finishing #1) strongly predict championship success in elimination Playoffs?",
+    },
+    solution: {
+      id: "Mengumpulkan dataset 6 tim playoff dari Liquipedia, menghitung selisih ranking (d & d²), membandingkan rumus manual Spearman ρ = 1 - 6Σd²/(n(n²-1)) dengan fungsi CORREL() Excel, dan memvisualisasikannya dalam Scatter Plot.",
+      en: "Collected 6-team playoff data from Liquipedia, computed rank differences (d & d²), cross-checked the manual Spearman formula against Excel's CORREL() function, and visualized findings via Scatter Plot.",
+    },
+    highlights: {
+      id: [
+        "Hasil Spearman manual ρ = 0.16 dan Excel CORREL() = 0.14 (korelasi positif sangat lemah)",
+        "Insight: Bigetron finis #4 di Regular Season namun berhasil menjadi juara #1 Playoff",
+        "File workbook Excel (.xlsx) & visualisasi scatter plot terdokumentasi rapi di GitHub",
+      ],
+      en: [
+        "Manual Spearman ρ = 0.16 and Excel CORREL() = 0.14 (very weak positive correlation)",
+        "Key insight: Bigetron placed #4 in Regular Season yet won #1 in Playoffs",
+        "Complete Excel workbook (.xlsx) and scatter plot visualization published on GitHub",
+      ],
+    },
+  },
+  {
+    id: "toko-kue-ibu-shinta",
+    title: {
+      id: "Toko Kue Ibu Shinta — Web Pemesanan Real-Time",
+      en: "Toko Kue Ibu Shinta — Real-Time Bakery Order App",
+    },
+    shortDesc: {
+      id: "Aplikasi web toko kue full-stack (frontend React 19 + Vite + Tailwind CSS & backend Node.js) dilengkapi Firebase, komunikasi real-time Socket.io, dan QR Code.",
+      en: "Full-stack bakery storefront (React 19 + Vite + Tailwind CSS frontend & backend service) integrating Firebase, Socket.io real-time updates, and QR Code generation.",
+    },
+    category: "web-db",
+    categoryLabel: { id: "Web Development", en: "Web Development" },
+    year: "2026",
+    role: {
+      id: "Full-Stack Developer",
+      en: "Full-Stack Developer",
+    },
+    tech: ["React 19", "Vite", "Tailwind CSS", "Firebase", "Socket.io", "QR Code"],
+    accent: "#F59E0B",
+    mockupType: "tokokue",
+    repoUrl: "https://github.com/RaflyArrasyud/TOKO-KUE-IBU-SHINTA",
+    problem: {
+      id: "UMKM kuliner membutuhkan katalog produk digital yang menarik dengan pembaruan status pesanan secara langsung (real-time) tanpa harus cek manual terus-menerus.",
+      en: "Local bakery businesses need a responsive digital storefront with real-time order status updates instead of purely manual chat tracking.",
+    },
+    solution: {
+      id: "Memisahkan arsitektur frontend React 19 + Tailwind CSS dan backend API dengan dukungan Firebase, Socket.io untuk sinkronisasi pesanan real-time, serta QR Code transaksi.",
+      en: "Built a decoupled React 19 + Tailwind CSS frontend and backend server leveraging Firebase, Socket.io for live order updates, and QR Code order identifiers.",
+    },
+    highlights: {
+      id: [
+        "Frontend modern berbasis React 19, React Router v7, Vite, dan Tailwind CSS",
+        "Sinkronisasi status real-time menggunakan Socket.io dan integrasi Firebase",
+        "Pembuatan QR Code otomatis untuk memudahkan verifikasi pesanan pelanggan",
+      ],
+      en: [
+        "Modern React 19, React Router v7, Vite, and Tailwind CSS storefront",
+        "Real-time synchronization powered by Socket.io and Firebase backend integration",
+        "Automated QR Code rendering for streamlined customer order verification",
+      ],
+    },
+  },
+  {
     id: "loket23-recap",
     title: {
       id: "LOKET23 — Sistem Rekap Workshop & Virtual Account",
       en: "LOKET23 — Workshop & Virtual Account Recap Workflow",
     },
     shortDesc: {
-      id: "Sistem pendataan mahasiswa peserta kursus workshop, rekonsiliasi pembayaran Virtual Account, dan pelaporan terstruktur di Lembaga Pengembangan Universitas Gunadarma.",
-      en: "Structured participant tracking, Virtual Account payment reconciliation, and workshop reporting workflow at Lembaga Pengembangan Universitas Gunadarma.",
+      id: "Pengelolaan data operasional harian di Lembaga Pengembangan Universitas Gunadarma: pendataan mahasiswa peserta kursus workshop, rekapan Virtual Account, dan admin Instagram.",
+      en: "Daily operational data workflow at Lembaga Pengembangan Universitas Gunadarma: student workshop participant tracking, Virtual Account payment recaps, and Instagram admin.",
     },
     category: "data-admin",
     categoryLabel: { id: "Data & Administrasi", en: "Data & Admin" },
@@ -337,149 +532,26 @@ export const PROJECTS: ProjectItem[] = [
       en: "Data & Operations Admin",
     },
     tech: ["Microsoft Excel", "Google Sheets", "Data Validation", "MySQL", "Reporting"],
-    accent: "#3B82F6",
+    accent: "#06B6D4",
     mockupType: "loket23",
     problem: {
       id: "Tingginya volume pendaftaran mahasiswa dan transaksi pembayaran Virtual Account membutuhkan pencocokan data yang cepat, bebas duplikasi, dan mudah diaudit.",
       en: "High volumes of student workshop registrations and Virtual Account payments required fast, duplicate-free reconciliation and audit-ready summaries.",
     },
     solution: {
-      id: "Menyusun format pendataan terstandarisasi dengan validasi otomatis untuk mencocokkan status pembayaran VA, daftar hadir peserta kursus, dan rekap keuangan per batch workshop.",
-      en: "Established standardized tracking sheets with automated lookup & validation rules to reconcile VA payment statuses, participant rosters, and per-batch financial summaries.",
+      id: "Menyusun format pendataan terstandarisasi dengan validasi otomatis untuk mencocokkan status pembayaran VA, daftar peserta kursus, dan rekap keuangan per batch workshop.",
+      en: "Established standardized tracking sheets with validation rules to reconcile VA payment statuses, participant rosters, and per-batch financial summaries.",
     },
     highlights: {
       id: [
         "Rekapan Virtual Account & pembayaran workshop tersusun rapi per periode",
-        "Pendataan ratusan mahasiswa peserta kursus dengan status verifikasi jelas",
-        "Mendukung komunikasi peserta & publikasi informasi melalui Instagram resmi",
+        "Pendataan mahasiswa peserta kursus workshop dengan status verifikasi akurat",
+        "Mengelola publikasi informasi & komunikasi peserta di Instagram LOKET23",
       ],
       en: [
         "Organized Virtual Account and workshop payment recaps per batch",
-        "Structured tracking of student course participants with clear verification status",
-        "Supported participant communication and announcements via official Instagram",
-      ],
-    },
-  },
-  {
-    id: "sql-academic-db",
-    title: {
-      id: "Sistem Informasi & Database Relasional Akademik",
-      en: "Relational Academic & Operations Database System",
-    },
-    shortDesc: {
-      id: "Perancangan skema database ternormalisasi (ERD) menggunakan MySQL & Oracle SQL yang terhubung dengan antarmuka web PHP untuk manajemen data transaksi dan pengguna.",
-      en: "Normalized relational database schema (ERD) built with MySQL & Oracle SQL, paired with a PHP web interface for managing operational records and queries.",
-    },
-    category: "web-db",
-    categoryLabel: { id: "Web & Database", en: "Web & Database" },
-    year: "2025",
-    role: {
-      id: "Database & Web Developer",
-      en: "Database & Web Developer",
-    },
-    tech: ["MySQL", "Oracle SQL", "PHP", "ERD Modeling", "HTML / CSS"],
-    accent: "#10B981",
-    mockupType: "database",
-    problem: {
-      id: "Penyimpanan data yang tersebar di banyak file terpisah sering menyebabkan inkonsistensi relasi antar data mahasiswa, jadwal, dan transaksi.",
-      en: "Scattered records across disconnected files often led to inconsistent relationships between student records, schedules, and transactions.",
-    },
-    solution: {
-      id: "Merancang struktur tabel hingga 3NF dengan primary/foreign key yang jelas di MySQL dan Oracle SQL, dilengkapi query agregasi serta halaman CRUD berbasis PHP.",
-      en: "Designed a 3NF-normalized schema with strict primary/foreign keys in MySQL and Oracle SQL, complemented by aggregation queries and a PHP CRUD web interface.",
-    },
-    highlights: {
-      id: [
-        "Perancangan ERD relasional lengkap (1-to-Many & Many-to-Many)",
-        "Optimasi query JOIN, GROUP BY, dan filter laporan transaksi",
-        "Antarmuka web PHP bersih untuk tambah, ubah, cari, dan cetak data",
-      ],
-      en: [
-        "Complete relational ERD design (1-to-Many & Many-to-Many)",
-        "Structured JOIN, GROUP BY, and summary queries for fast reporting",
-        "Clean PHP web interface for creating, updating, searching, and exporting records",
-      ],
-    },
-  },
-  {
-    id: "ops-analytics-dashboard",
-    title: {
-      id: "Dashboard Analitik Data Operasional & Pendaftaran",
-      en: "Operational & Registration Data Analytics Dashboard",
-    },
-    shortDesc: {
-      id: "Visualisasi data tren pendaftaran, rasio kelengkapan pembayaran, dan performa bulanan untuk membantu evaluasi operasional secara cepat.",
-      en: "Interactive summary dashboard visualizing registration trends, payment completion rates, and monthly operational metrics for rapid evaluation.",
-    },
-    category: "data-admin",
-    categoryLabel: { id: "Data & Analisis", en: "Data & Analytics" },
-    year: "2026",
-    role: {
-      id: "Data Analyst",
-      en: "Data Analyst",
-    },
-    tech: ["Excel Pivot", "Google Sheets", "SQL", "Data Cleaning", "Visualization"],
-    accent: "#8B5CF6",
-    mockupType: "analytics",
-    problem: {
-      id: "Data mentah berbentuk ribuan baris tabel sulit dibaca langsung untuk melihat tren kenaikan peserta atau kendala pembayaran.",
-      en: "Raw multi-row tables were difficult to interpret at a glance when monitoring participant growth trends or payment bottlenecks.",
-    },
-    solution: {
-      id: "Melakukan pembersihan data (data cleaning), mengelompokkan kategori utama, dan menyajikan grafik tren bulanan serta KPI ringkas dalam satu tampilan dashboard.",
-      en: "Cleaned and standardized raw records, grouped key categories, and presented monthly trends alongside concise KPI cards in a single executive view.",
-    },
-    highlights: {
-      id: [
-        "Pipeline cleaning data untuk menghilangkan entri ganda & format tidak konsisten",
-        "Visualisasi tren bulanan, persentase verifikasi, dan perbandingan kategori",
-        "Siap diekspor ke slide presentasi laporan mingguan/bulanan",
-      ],
-      en: [
-        "Data cleaning workflow eliminating duplicate entries and formatting inconsistencies",
-        "Monthly trend charts, verification ratios, and category comparisons",
-        "Export-ready metrics designed for weekly and monthly executive presentations",
-      ],
-    },
-  },
-  {
-    id: "digital-archive-portal",
-    title: {
-      id: "Portal Pengarsipan Dokumen & Pelaporan Mingguan",
-      en: "Digital Document Archive & Weekly Reporting Portal",
-    },
-    shortDesc: {
-      id: "Sistem penataan arsip digital, indeks surat & naskah konten, serta template presentasi laporan mingguan yang terinspirasi dari pengalaman administrasi & PKL.",
-      en: "Structured digital archiving framework, content script indexing, and weekly presentation reporting workflow inspired by office administration and internship experience.",
-    },
-    category: "data-admin",
-    categoryLabel: { id: "Administrasi Digital", en: "Digital Admin" },
-    year: "2024",
-    role: {
-      id: "Office Administration Specialist",
-      en: "Office Administration Specialist",
-    },
-    tech: ["Google Workspace", "Microsoft Office", "Document Indexing", "Copywriting"],
-    accent: "#F59E0B",
-    mockupType: "archive",
-    problem: {
-      id: "Dokumen operasional, naskah media digital, dan laporan mingguan perlu ditemukan dalam hitungan detik dengan penamaan standar.",
-      en: "Operational documents, digital content scripts, and weekly reports needed instant retrieval using consistent naming conventions.",
-    },
-    solution: {
-      id: "Menerapkan hierarki folder terstandar, indeks pencarian berbasis spreadsheet, dan template presentasi mingguan yang ringkas dan profesional.",
-      en: "Implemented standardized folder hierarchies, spreadsheet-based indexing, and concise weekly presentation report templates.",
-    },
-    highlights: {
-      id: [
-        "Standarisasi kode arsip surat, naskah digital, dan dokumentasi kegiatan",
-        "Integrasi Google Drive, Docs, Sheets, dan Slides untuk kolaborasi tim",
-        "Mempercepat penyusunan laporan evaluasi mingguan",
-      ],
-      en: [
-        "Standardized archive coding for letters, scripts, and event documentation",
-        "Integrated Google Drive, Docs, Sheets, and Slides for team collaboration",
-        "Reduced turnaround time for weekly evaluation presentation decks",
+        "Structured tracking of student course participants with accurate verification status",
+        "Managed announcements and participant support via official Instagram",
       ],
     },
   },
@@ -490,8 +562,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Interactive Bilingual Portfolio (Next.js & Tailwind)",
     },
     shortDesc: {
-      id: "Website portofolio modern dengan fitur Dual Theme (Light/Dark), bilingual ID/EN, 3D Coverflow Carousel, dan tata letak editorial responsif.",
-      en: "Modern personal portfolio featuring Light/Dark theme switching, ID/EN bilingual toggle, 3D Coverflow Carousel, and responsive editorial typography.",
+      id: "Website portofolio interaktif dengan 3D Hanging Lanyard ID Card, Dual Theme (Light/Dark), bilingual ID/EN, 3D Coverflow Carousel, dan optimasi mobile.",
+      en: "Interactive personal portfolio featuring a 3D Hanging Lanyard ID Card, Light/Dark theme switching, ID/EN bilingual toggle, 3D Coverflow Carousel, and mobile optimization.",
     },
     category: "web-db",
     categoryLabel: { id: "Web Development", en: "Web Development" },
@@ -501,7 +573,7 @@ export const PROJECTS: ProjectItem[] = [
       en: "Web Developer",
     },
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    accent: "#06B6D4",
+    accent: "#6366F1",
     mockupType: "portfolio",
     repoUrl: "https://github.com/RaflyArrasyud/portfolio",
     problem: {
@@ -509,19 +581,19 @@ export const PROJECTS: ProjectItem[] = [
       en: "Needed a unified personal showcase highlighting cross-disciplinary skills across Web Dev, Databases, Data Analytics, and Administration.",
     },
     solution: {
-      id: "Membangun aplikasi Next.js berperforma tinggi dengan arsitektur data terpisah, animasi Framer Motion halus, serta dukungan ganti bahasa ID/EN instan.",
-      en: "Built a high-performance Next.js application with clean data separation, smooth Framer Motion interactions, and instant ID/EN language switching.",
+      id: "Membangun aplikasi Next.js App Router dengan komponen fisika 3D Lanyard Framer Motion, Open Graph preview otomatis, serta dukungan ganti bahasa ID/EN instan.",
+      en: "Built a Next.js App Router application featuring Framer Motion 3D lanyard physics, automated Open Graph cards, and instant ID/EN language switching.",
     },
     highlights: {
       id: [
-        "Dual Theme (Light & Dark Mode) dengan transisi halus",
-        "Dukungan penuh Bahasa Indonesia & Bahasa Inggris (ID / EN)",
-        "Responsif optimal di desktop, tablet, maupun smartphone",
+        "Interactive 3D Hanging Lanyard ID Card dengan drag physics & flip depan-belakang",
+        "Dual Theme (Light & Dark Mode) + Bilingual penuh Indonesia & Inggris",
+        "Responsif penuh di desktop maupun smartphone (swipe gesture di Work Gallery)",
       ],
       en: [
-        "Smooth Light & Dark Mode theme switcher",
-        "Full Indonesian & English bilingual support (ID / EN)",
-        "Fully responsive across desktop, tablet, and mobile devices",
+        "Interactive 3D Hanging Lanyard ID Card with spring drag physics & 3D flip",
+        "Smooth Light & Dark Mode + full Indonesian & English bilingual support",
+        "Mobile-first responsive design with touch swipe gestures in Work Gallery",
       ],
     },
   },

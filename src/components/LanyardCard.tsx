@@ -226,7 +226,7 @@ export default function LanyardCard({ lang }: LanyardCardProps) {
 
                   {/* Mini Skill Chips */}
                   <div className="mt-2.5 flex flex-wrap gap-1">
-                    {["MySQL", "Oracle SQL", "PHP", "Excel", "Next.js"].map(
+                    {["Laravel", "MySQL", "Oracle SQL", "PHP", "Excel", "Next.js"].map(
                       (skill) => (
                         <span
                           key={skill}
