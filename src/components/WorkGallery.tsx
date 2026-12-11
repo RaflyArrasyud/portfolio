@@ -7,13 +7,14 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Layers,
   LayoutGrid,
   Lock,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Lang, PROFILE, PROJECTS, ProjectItem, UI_COPY } from "@/data/portfolio";
 import ProjectMockup from "./ProjectMockup";
+import { ParallaxDepth, Reveal3D, ScrollStage3D } from "./Motion3D";
 
 interface WorkGalleryProps {
   lang: Lang;
@@ -78,28 +79,34 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
       id="work"
       className="relative overflow-hidden border-t border-black/5 bg-[#F7F8FA] py-24 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#090A0F] sm:py-32"
     >
-      {/* Subtle Background Wave */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 600"
-        fill="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06] dark:opacity-[0.07]"
-        preserveAspectRatio="none"
+      {/* Parallax Background Wave */}
+      <ParallaxDepth
+        distance={32}
+        className="pointer-events-none absolute inset-0"
       >
-        <path
-          d="M-60 120 C 320 20, 620 260, 1020 120 C 1250 40, 1380 160, 1520 100"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-        <path
-          d="M-60 470 C 300 350, 680 560, 1060 430 C 1280 355, 1410 470, 1520 420"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        />
-      </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 600"
+          fill="none"
+          className="h-full w-full opacity-[0.06] dark:opacity-[0.07]"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M-60 120 C 320 20, 620 260, 1020 120 C 1250 40, 1380 160, 1520 100"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+          <path
+            d="M-60 470 C 300 350, 680 560, 1060 430 C 1280 355, 1410 470, 1520 420"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+        </svg>
+      </ParallaxDepth>
 
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-6">
-        {/* Header Row (matching screenshot 4) */}
+        {/* Header Row */}
+        <Reveal3D>
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.24em] text-neutral-500 dark:text-neutral-400">
@@ -121,7 +128,7 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
           >
             {gridMode ? (
               <>
-                <Sparkles className="h-3.5 w-3.5" />
+                <Layers className="h-3.5 w-3.5" />
                 {UI_COPY.work.viewLess[lang]}
               </>
             ) : (
@@ -133,6 +140,7 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
             )}
           </button>
         </div>
+        </Reveal3D>
 
         {/* Category Filter Tabs */}
         <div className="mt-7 flex flex-wrap gap-2">
@@ -155,9 +163,9 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
           })}
         </div>
 
-        {/* MODE 1: 3D Coverflow / Stacked Carousel (matching screenshot 4, swipe-friendly on mobile) */}
+        {/* MODE 1: 3D Coverflow / Stacked Carousel inside 3D Scroll Stage */}
         {!gridMode && activeProject && (
-          <div className="mt-8 sm:mt-10">
+          <ScrollStage3D tiltAngle={10} offsetY={48} className="mt-8 sm:mt-10">
             <div className="relative mx-auto flex h-[255px] items-center justify-center sm:h-[340px]">
               {/* Left Arrow (desktop) */}
               <button
@@ -327,7 +335,7 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
-          </div>
+          </ScrollStage3D>
         )}
 
         {/* MODE 2: Grid View */}

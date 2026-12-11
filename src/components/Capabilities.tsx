@@ -3,31 +3,26 @@
 import { motion } from "framer-motion";
 import { Code2, Database, FileSpreadsheet, FolderKanban } from "lucide-react";
 import { Lang, UI_COPY } from "@/data/portfolio";
+import { Reveal3D, ScrollStage3D, Tilt3DCard } from "./Motion3D";
+import { TechBrandIcon, TechIconKey } from "./TechIcons";
 
 interface CapabilitiesProps {
   lang: Lang;
 }
 
-interface TechIconItem {
-  name: string;
-  short: string;
-  color: string;
-  bg: string;
-}
-
-const TECH_STACK_ICONS: TechIconItem[] = [
-  { name: "Laravel", short: "LVL", color: "#FF2D20", bg: "rgba(255,45,32,0.14)" },
-  { name: "PHP", short: "PHP", color: "#777BB4", bg: "rgba(119,123,180,0.16)" },
-  { name: "MySQL", short: "SQL", color: "#00758F", bg: "rgba(0,117,143,0.14)" },
-  { name: "Oracle SQL", short: "ORA", color: "#F80000", bg: "rgba(248,0,0,0.13)" },
-  { name: "React", short: "RCT", color: "#38BDF8", bg: "rgba(56,189,248,0.15)" },
-  { name: "Next.js", short: "NX", color: "#E5E7EB", bg: "rgba(148,163,184,0.16)" },
-  { name: "TypeScript", short: "TS", color: "#3178C6", bg: "rgba(49,120,198,0.16)" },
-  { name: "Tailwind CSS", short: "TW", color: "#06B6D4", bg: "rgba(6,182,212,0.15)" },
-  { name: "Microsoft Excel", short: "XLS", color: "#217346", bg: "rgba(33,115,70,0.16)" },
-  { name: "Google Workspace", short: "GWS", color: "#4285F4", bg: "rgba(66,133,244,0.15)" },
-  { name: "Firebase", short: "FB", color: "#F59E0B", bg: "rgba(245,158,11,0.15)" },
-  { name: "Git & GitHub", short: "GIT", color: "#F05032", bg: "rgba(240,80,50,0.15)" },
+const TECH_STACK: { id: TechIconKey; name: string }[] = [
+  { id: "laravel", name: "Laravel" },
+  { id: "php", name: "PHP" },
+  { id: "mysql", name: "MySQL" },
+  { id: "oracle", name: "Oracle SQL" },
+  { id: "react", name: "React" },
+  { id: "nextjs", name: "Next.js" },
+  { id: "typescript", name: "TypeScript" },
+  { id: "tailwind", name: "Tailwind" },
+  { id: "excel", name: "Excel" },
+  { id: "google", name: "Workspace" },
+  { id: "firebase", name: "Firebase" },
+  { id: "git", name: "Git" },
 ];
 
 export default function Capabilities({ lang }: CapabilitiesProps) {
@@ -38,14 +33,8 @@ export default function Capabilities({ lang }: CapabilitiesProps) {
     >
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-6">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Heading + Tech Stack Icon Grid (matching screenshot 3) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
-          >
+          {/* Left Column: Heading + Real Brand SVG Tech Stack Grid */}
+          <Reveal3D className="lg:col-span-5">
             <p className="text-[11px] font-semibold tracking-[0.24em] text-neutral-500 dark:text-neutral-400">
               {UI_COPY.capabilities.eyebrow[lang]}
             </p>
@@ -57,105 +46,96 @@ export default function Capabilities({ lang }: CapabilitiesProps) {
               {UI_COPY.capabilities.subtitle[lang]}
             </p>
 
-            {/* 4-Column Rounded Tech Icon Grid */}
+            {/* 4-Column Real Vector Logo Grid */}
             <div className="mt-8 grid grid-cols-4 gap-3">
-              {TECH_STACK_ICONS.map((tool, index) => (
+              {TECH_STACK.map((tool, index) => (
                 <motion.div
-                  key={tool.name}
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: index * 0.03 }}
-                  whileHover={{ y: -4, scale: 1.04 }}
+                  key={tool.id}
+                  initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index * 0.025,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -5, scale: 1.05 }}
                   title={tool.name}
                   className="group relative flex aspect-square flex-col items-center justify-center rounded-2xl border border-black/8 bg-white p-2 shadow-sm transition-colors hover:border-black/20 dark:border-white/10 dark:bg-[#11131A] dark:hover:border-white/25"
                 >
-                  <div
-                    className="flex h-10 w-10 items-center justify-center rounded-xl text-xs font-extrabold tracking-tight"
-                    style={{
-                      backgroundColor: tool.bg,
-                      color:
-                        tool.short === "NX" ? undefined : tool.color,
-                    }}
-                  >
-                    <span
-                      className={
-                        tool.short === "NX"
-                          ? "text-[#111318] dark:text-white"
-                          : ""
-                      }
-                    >
-                      {tool.short}
-                    </span>
-                  </div>
+                  <TechBrandIcon
+                    id={tool.id}
+                    className="h-7 w-7 transition-transform duration-200 group-hover:scale-110"
+                  />
                   <span className="mt-1.5 max-w-full truncate text-[9px] font-medium text-neutral-500 dark:text-neutral-400">
-                    {tool.name.split(" ")[0]}
+                    {tool.name}
                   </span>
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </Reveal3D>
 
-          {/* Right Column: Two Tall Numbered Capability Cards (01 & 02) */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            {UI_COPY.capabilities.cards.map((card, idx) => (
-              <motion.div
-                key={card.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.1 }}
-                className="group flex flex-col rounded-3xl border border-black/8 bg-white p-6 shadow-sm transition-all duration-300 hover:border-black/20 hover:shadow-xl dark:border-white/10 dark:bg-[#11131A] dark:hover:border-white/25"
-              >
-                {/* Card Header: Giant 01/02 + Kicker */}
-                <div className="flex items-start justify-between">
-                  <span className="font-display text-4xl font-semibold tracking-tight text-neutral-300 transition-colors group-hover:text-neutral-400 dark:text-neutral-600 dark:group-hover:text-neutral-400">
-                    {card.number}
-                  </span>
-                  <span className="text-right text-[10px] font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-                    {card.kicker[lang]}
-                  </span>
-                </div>
+          {/* Right Column: Two Tall Numbered Capability Cards with 3D Scroll Stage & Tilt */}
+          <ScrollStage3D
+            tiltAngle={10}
+            offsetY={44}
+            className="lg:col-span-7"
+          >
+            <div className="grid gap-5 sm:grid-cols-2">
+              {UI_COPY.capabilities.cards.map((card, idx) => (
+                <Tilt3DCard key={card.number} maxTilt={5}>
+                  <div className="group flex h-full flex-col rounded-3xl border border-black/8 bg-white p-6 shadow-sm transition-all duration-300 hover:border-black/20 hover:shadow-xl dark:border-white/10 dark:bg-[#11131A] dark:hover:border-white/25">
+                    {/* Card Header: Giant 01/02 + Kicker */}
+                    <div className="flex items-start justify-between">
+                      <span className="font-display text-4xl font-semibold tracking-tight text-neutral-300 transition-colors group-hover:text-neutral-400 dark:text-neutral-600 dark:group-hover:text-neutral-400">
+                        {card.number}
+                      </span>
+                      <span className="text-right text-[10px] font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
+                        {card.kicker[lang]}
+                      </span>
+                    </div>
 
-                {/* Centered Icon Badge (matching screenshot 3) */}
-                <div className="my-7 flex justify-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-black/10 bg-[#F4F6F8] text-[#111318] shadow-inner transition-transform duration-300 group-hover:scale-105 dark:border-white/15 dark:bg-[#1B1E28] dark:text-white">
-                    {idx === 0 ? (
-                      <div className="relative flex items-center justify-center">
-                        <Code2 className="h-7 w-7 text-blue-600 dark:text-blue-400" />
-                        <Database className="absolute -right-2 -bottom-2 h-4 w-4 text-emerald-500" />
+                    {/* Centered Icon Badge */}
+                    <div className="my-7 flex justify-center">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-black/10 bg-[#F4F6F8] text-[#111318] shadow-inner transition-transform duration-300 group-hover:scale-105 dark:border-white/15 dark:bg-[#1B1E28] dark:text-white">
+                        {idx === 0 ? (
+                          <div className="relative flex items-center justify-center">
+                            <Code2 className="h-7 w-7 text-blue-600 dark:text-blue-400" />
+                            <Database className="absolute -right-2 -bottom-2 h-4 w-4 text-emerald-500" />
+                          </div>
+                        ) : (
+                          <div className="relative flex items-center justify-center">
+                            <FileSpreadsheet className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+                            <FolderKanban className="absolute -right-2 -bottom-2 h-4 w-4 text-violet-500" />
+                          </div>
+                        )}
                       </div>
-                    ) : (
-                      <div className="relative flex items-center justify-center">
-                        <FileSpreadsheet className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
-                        <FolderKanban className="absolute -right-2 -bottom-2 h-4 w-4 text-violet-500" />
-                      </div>
-                    )}
+                    </div>
+
+                    {/* Title & Description */}
+                    <h3 className="text-base font-bold text-[#111318] dark:text-white">
+                      {card.title[lang]}
+                    </h3>
+                    <p className="mt-2.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[13px]">
+                      {card.description[lang]}
+                    </p>
+
+                    {/* Skill Pill Tags */}
+                    <div className="mt-6 flex flex-wrap gap-1.5 pt-2">
+                      {card.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-700 transition-colors group-hover:border-black/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-
-                {/* Title & Description */}
-                <h3 className="text-base font-bold text-[#111318] dark:text-white">
-                  {card.title[lang]}
-                </h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-[13px]">
-                  {card.description[lang]}
-                </p>
-
-                {/* Skill Pill Tags */}
-                <div className="mt-6 flex flex-wrap gap-1.5 pt-2">
-                  {card.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[11px] font-medium text-neutral-700 transition-colors group-hover:border-black/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-neutral-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </Tilt3DCard>
+              ))}
+            </div>
+          </ScrollStage3D>
         </div>
       </div>
     </section>

@@ -35,6 +35,7 @@ import About from "./About";
 import Capabilities from "./Capabilities";
 import WorkGallery from "./WorkGallery";
 import ContactModal from "./ContactModal";
+import { ScrollProgressBar } from "./Motion3D";
 
 export default function PortfolioClient() {
   const [lang, setLang] = useState<Lang>("id");
@@ -93,6 +94,9 @@ export default function PortfolioClient() {
 
   return (
     <div className="relative min-h-screen w-full">
+      {/* Hairline Top Scroll Progress Bar (inspired by ANYRUN.id) */}
+      <ScrollProgressBar />
+
       {/* Floating Pill Navbar */}
       <Navbar
         lang={lang}
