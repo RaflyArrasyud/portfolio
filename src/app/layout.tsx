@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-raflyarrasyud.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-five-peach-v1sy80td9b.vercel.app"
   ),
   title: "Rafly Arrasyid — Web Developer, Database & Data Analyst",
   description:
