@@ -15,8 +15,9 @@ export interface ProjectItem {
   role: LocalizedText;
   tech: string[];
   accent: string;
-  mockupType: "anyrun" | "eventku" | "mpl" | "tokokue" | "loket23" | "portfolio";
+  mockupType: "anyrun" | "voluntara" | "eventku" | "mpl" | "loket23";
   imageUrl?: string;
+  imageFit?: "cover-top" | "cover-center" | "contain";
   isPrivateRepo?: boolean;
   problem: LocalizedText;
   solution: LocalizedText;
@@ -364,7 +365,10 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Laravel 12", "Inertia React", "TypeScript", "Tailwind v4", "MySQL", "PHP 8.4"],
     accent: "#3B82F6",
     mockupType: "anyrun",
+    imageUrl: "/images/projects/anyrun-id.png",
+    imageFit: "cover-top",
     isPrivateRepo: true,
+    demoUrl: "https://anyrun.id",
     problem: {
       id: "Membangun portal event yang cepat seperti SPA tanpa harus memisahkan proyek API dan frontend secara rumit, sekaligus mendukung manajemen role dan data MySQL.",
       en: "Building an SPA-like event directory with multi-role admin management and MySQL storage without overcomplicating API/frontend plumbing.",
@@ -383,6 +387,51 @@ export const PROJECTS: ProjectItem[] = [
         "Modern stack: Laravel 12 (PHP 8.4), Inertia React + TypeScript, Tailwind CSS v4",
         "MySQL schema with structured migrations and Super Admin seeders",
         "Includes smooth scroll motion, event carousels, and organizer promotion flows",
+      ],
+    },
+  },
+  {
+    id: "voluntara",
+    title: {
+      id: "Voluntara — Platform Aksi Relawan Jabodetabek",
+      en: "Voluntara — Volunteering Platform for Jabodetabek",
+    },
+    shortDesc: {
+      id: "Platform katalog kegiatan relawan sekali datang (Gratis & Paid Volunteer) dengan pencatatan kehadiran, ulasan & testimoni kurasi, dan sertifikat otomatis.",
+      en: "Verified single-day volunteering catalog (free & transparent paid volunteer) featuring attendance tracking, curated testimonials, and automatic certificates.",
+    },
+    category: "web-db",
+    categoryLabel: { id: "Web & Database", en: "Web & Database" },
+    year: "2026",
+    role: {
+      id: "Full-Stack Web Developer",
+      en: "Full-Stack Web Developer",
+    },
+    tech: ["Laravel", "Inertia.js", "React 19", "TypeScript", "Tailwind v4", "Framer Motion", "QR Code"],
+    accent: "#16A34A",
+    mockupType: "voluntara",
+    imageUrl: "/images/projects/voluntara.jpg",
+    imageFit: "cover-top",
+    isPrivateRepo: true,
+    demoUrl: "https://voluntara.tech",
+    problem: {
+      id: "Calon relawan sering kesulitan mencari aksi sosial sekali datang yang terverifikasi, transparan biayanya, dan jelas bukti kehadirannya.",
+      en: "Volunteers often struggle to find verified one-day social activities with transparent costs and reliable attendance certification.",
+    },
+    solution: {
+      id: "Membangun aplikasi Laravel + Inertia React (TypeScript) dengan katalog kegiatan, dashboard portofolio relawan, QR check-in, sertifikat otomatis, serta sistem kurasi ulasan & peta wilayah Indonesia.",
+      en: "Built a Laravel + Inertia React (TypeScript) platform with activity discovery, volunteer portfolio dashboards, QR check-ins, auto-generated certificates, and curated regional reviews.",
+    },
+    highlights: {
+      id: [
+        "Katalog aksi relawan Jabodetabek & daring dengan fitur simpan kegiatan dan portofolio jam relawan",
+        "Verifikasi sertifikat otomatis, QR Code presensi, serta filter peta wilayah Indonesia",
+        "Panel kurasi testimoni admin (tayang, sematkan, atau tarik) dengan riwayat aktivitas",
+      ],
+      en: [
+        "Activity catalog for Jabodetabek & online events with saved list and volunteer hours portfolio",
+        "Automatic certificate verification, QR attendance, and interactive regional map filters",
+        "Admin testimonial curation queue with pinning and activity audit logs",
       ],
     },
   },
@@ -406,6 +455,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["Laravel 10", "PHP 8.3", "Blade", "Tailwind CSS", "Alpine.js", "SQLite", "Midtrans QRIS"],
     accent: "#10B981",
     mockupType: "eventku",
+    imageUrl: "/images/projects/eventku.png",
+    imageFit: "cover-top",
     repoUrl: "https://github.com/RaflyArrasyud/EVENTKU",
     problem: {
       id: "Pendaftaran acara kampus, verifikasi bayar, absensi QR, dan cetak sertifikat peserta umumnya masih dikerjakan terpisah-pisah.",
@@ -425,6 +476,49 @@ export const PROJECTS: ProjectItem[] = [
         "Event catalog with search, category filter, and sorting",
         "Ticket booking with Midtrans QRIS sandbox and WIB transaction tracking",
         "One-time QR check-in, A4 landscape certificates, and public verification",
+      ],
+    },
+  },
+  {
+    id: "loket23-recap",
+    title: {
+      id: "LOKET23 Depok — Rekap Workshop & Virtual Account",
+      en: "LOKET23 Depok — Workshop & Virtual Account Recaps",
+    },
+    shortDesc: {
+      id: "Pekerjaan operasional di Lembaga Pengembangan Universitas Gunadarma (Loket 23 Depok): rekap Virtual Account, rekap pembayaran workshop, pendataan peserta, dan admin Instagram.",
+      en: "Operational role at Lembaga Pengembangan Universitas Gunadarma (Loket 23 Depok): Virtual Account recaps, workshop payment tracking, student participant records, and Instagram admin.",
+    },
+    category: "data-admin",
+    categoryLabel: { id: "Data & Administrasi", en: "Data & Admin" },
+    year: "2026",
+    role: {
+      id: "Admin Data & Operasional",
+      en: "Operations & Data Admin",
+    },
+    tech: ["Microsoft Excel", "Google Sheets", "Data Validation", "Reporting", "Instagram Admin"],
+    accent: "#06B6D4",
+    mockupType: "loket23",
+    imageUrl: "/images/projects/loket23-depok.jpg",
+    imageFit: "cover-center",
+    problem: {
+      id: "Data pendaftaran kursus workshop dan bukti pembayaran Virtual Account mahasiswa harus dicocokkan dengan rapi setiap periode tanpa ada yang terlewat.",
+      en: "Student workshop registrations and Virtual Account payment confirmations must be reconciled cleanly every batch without missing records.",
+    },
+    solution: {
+      id: "Menjaga format rekap terstandar di Excel dan Google Sheets agar status pembayaran VA, daftar peserta kursus, dan informasi di Instagram selalu sinkron.",
+      en: "Maintained standardized Excel and Google Sheets recaps so Virtual Account payments, course rosters, and Instagram announcements stay in sync.",
+    },
+    highlights: {
+      id: [
+        "Rekap rutin pembayaran Virtual Account dan biaya kursus workshop di Loket 23 Depok",
+        "Pendataan mahasiswa peserta kursus yang rapi dan mudah dicek ulang",
+        "Menangani publikasi dan pertanyaan peserta melalui akun Instagram LOKET23",
+      ],
+      en: [
+        "Routine reconciliation of Virtual Account and workshop payments at Loket 23 Depok",
+        "Clean, auditable student workshop registration records",
+        "Handled announcements and participant inquiries on LOKET23's Instagram",
       ],
     },
   },
@@ -449,6 +543,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#8B5CF6",
     mockupType: "mpl",
     imageUrl: "/images/projects/mpl-s17.png",
+    imageFit: "contain",
     repoUrl: "https://github.com/RaflyArrasyud/MPL-S17-Spearman-Correlation",
     problem: {
       id: "Menguji anggapan apakah tim peringkat atas di Regular Season MPL ID S17 otomatis unggul saat masuk babak eliminasi Playoff.",
@@ -468,89 +563,6 @@ export const PROJECTS: ProjectItem[] = [
         "Manual Spearman ρ = 0.16 and Excel CORREL() = 0.14 (very weak positive correlation)",
         "ONIC finished #1 Regular Season (#2 Playoff), while Bigetron went from #4 to #1 champion",
         "Full Excel workbook (.xlsx) and scatter plot chart published on GitHub",
-      ],
-    },
-  },
-  {
-    id: "toko-kue-ibu-shinta",
-    title: {
-      id: "Toko Kue Ibu Shinta — Web Pemesanan Real-Time",
-      en: "Toko Kue Ibu Shinta — Real-Time Bakery App",
-    },
-    shortDesc: {
-      id: "Aplikasi web toko kue dengan frontend React 19 + Vite + Tailwind CSS dan backend terpisah, memakai Firebase, Socket.io real-time, dan QR Code.",
-      en: "Bakery storefront with a React 19 + Vite + Tailwind CSS frontend and separate backend using Firebase, real-time Socket.io, and QR Code generation.",
-    },
-    category: "web-db",
-    categoryLabel: { id: "Web Development", en: "Web Development" },
-    year: "2026",
-    role: {
-      id: "Web Developer",
-      en: "Web Developer",
-    },
-    tech: ["React 19", "Vite", "Tailwind CSS", "Firebase", "Socket.io", "QR Code"],
-    accent: "#F59E0B",
-    mockupType: "tokokue",
-    repoUrl: "https://github.com/RaflyArrasyud/TOKO-KUE-IBU-SHINTA",
-    problem: {
-      id: "Membuat tampilan pemesanan kue yang ringan bagi pelanggan sekaligus menampilkan update status pesanan secara langsung.",
-      en: "Creating a fast bakery ordering interface for customers with live order status updates.",
-    },
-    solution: {
-      id: "Membangun frontend React 19 + React Router v7 + Tailwind CSS yang terhubung ke backend melalui Socket.io dan Firebase, ditambah QR Code per pesanan.",
-      en: "Built a React 19 + React Router v7 + Tailwind CSS frontend connected to a backend service via Socket.io and Firebase, plus per-order QR codes.",
-    },
-    highlights: {
-      id: [
-        "Struktur proyek terpisah antara folder frontend (React 19 + Vite) dan backend",
-        "Update data real-time menggunakan Socket.io dan integrasi Firebase",
-        "Generator QR Code langsung di halaman pesanan menggunakan qrcode.react",
-      ],
-      en: [
-        "Clean separation between frontend (React 19 + Vite) and backend modules",
-        "Real-time updates via Socket.io paired with Firebase services",
-        "In-app QR Code generation with qrcode.react for order tracking",
-      ],
-    },
-  },
-  {
-    id: "loket23-recap",
-    title: {
-      id: "LOKET23 — Rekap Workshop & Virtual Account",
-      en: "LOKET23 — Workshop & Virtual Account Recaps",
-    },
-    shortDesc: {
-      id: "Pekerjaan operasional di Lembaga Pengembangan Universitas Gunadarma: rekap Virtual Account, rekap pembayaran workshop, pendataan peserta, dan admin Instagram.",
-      en: "Operational role at Lembaga Pengembangan Universitas Gunadarma: Virtual Account recaps, workshop payment tracking, student participant records, and Instagram admin.",
-    },
-    category: "data-admin",
-    categoryLabel: { id: "Data & Administrasi", en: "Data & Admin" },
-    year: "2026",
-    role: {
-      id: "Admin Data & Operasional",
-      en: "Operations & Data Admin",
-    },
-    tech: ["Microsoft Excel", "Google Sheets", "Data Validation", "Reporting", "Instagram Admin"],
-    accent: "#06B6D4",
-    mockupType: "loket23",
-    problem: {
-      id: "Data pendaftaran kursus workshop dan bukti pembayaran Virtual Account mahasiswa harus dicocokkan dengan rapi setiap periode tanpa ada yang terlewat.",
-      en: "Student workshop registrations and Virtual Account payment confirmations must be reconciled cleanly every batch without missing records.",
-    },
-    solution: {
-      id: "Menjaga format rekap terstandar di Excel dan Google Sheets agar status pembayaran VA, daftar peserta kursus, dan informasi di Instagram selalu sinkron.",
-      en: "Maintained standardized Excel and Google Sheets recaps so Virtual Account payments, course rosters, and Instagram announcements stay in sync.",
-    },
-    highlights: {
-      id: [
-        "Rekap rutin pembayaran Virtual Account dan biaya kursus workshop",
-        "Pendataan mahasiswa peserta kursus yang rapi dan mudah dicek ulang",
-        "Menangani publikasi dan pertanyaan peserta melalui akun Instagram LOKET23",
-      ],
-      en: [
-        "Routine reconciliation of Virtual Account and workshop payments",
-        "Clean, auditable student workshop registration records",
-        "Handled announcements and participant inquiries on LOKET23's Instagram",
       ],
     },
   },

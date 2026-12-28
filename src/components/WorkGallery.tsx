@@ -248,6 +248,8 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                       <ProjectMockup
                         type={project.mockupType}
                         imageUrl={project.imageUrl}
+                        imageFit={project.imageFit}
+                        title={project.title[lang]}
                       />
                       {!isCenter && (
                         <div className="pointer-events-none absolute inset-0 bg-black/25 dark:bg-black/40" />
@@ -353,6 +355,8 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
                   <ProjectMockup
                     type={project.mockupType}
                     imageUrl={project.imageUrl}
+                    imageFit={project.imageFit}
+                    title={project.title[lang]}
                   />
                 </div>
                 <div className="p-5">
@@ -420,10 +424,12 @@ export default function WorkGallery({ lang }: WorkGalleryProps) {
               </h3>
 
               {/* Preview */}
-              <div className="mt-5 h-56 w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 sm:h-64">
+              <div className="mt-5 h-56 w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 sm:h-72">
                 <ProjectMockup
                   type={selectedProject.mockupType}
                   imageUrl={selectedProject.imageUrl}
+                  imageFit={selectedProject.imageFit}
+                  title={selectedProject.title[lang]}
                 />
               </div>
 
